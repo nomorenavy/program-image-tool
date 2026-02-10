@@ -3,6 +3,13 @@ from PIL import Image, ImageOps, ImageDraw
 import io
 import zipfile
 
+# 사이트 설정 및 타이틀 (여기에 아이콘 설정을 추가합니다)
+st.set_page_config(
+    page_title="CGW 이미지 규격 변환기",
+    page_icon="💫", # 여기에 원하는 이모지나 이미지 URL을 넣을 수 있어요!
+    layout="wide"
+)
+
 # 사이트 설정 및 타이틀
 st.set_page_config(page_title="CGW 이미지 규격 변환기", layout="wide")
 st.title("💫 CGW 프로그램 이미지 자동 생성기")
@@ -143,4 +150,3 @@ if uploaded_files:
         file_name="CGW_Image_Pack.zip",
         mime="application/zip"
     )
-    
