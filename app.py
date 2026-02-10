@@ -62,7 +62,7 @@ def process_image(img, spec, name=""):
         return output_circle
     return new_img
 
-# --- UI 스타일링 (폰트 제거 및 기존 디자인) ---
+# --- UI 스타일링 ---
 st.markdown("""
     <style>
     img { border-radius: 0px !important; }
@@ -82,7 +82,15 @@ st.markdown("""
         font-size: 1.1rem !important;
         font-weight: 800 !important;
         color: #1E3A8A;
-        margin-bottom: 10px;
+        margin-bottom: 5px;
+    }
+
+    .upload-subtext {
+        font-size: 0.85rem !important;
+        color: #444444;
+        margin-bottom: 15px;
+        line-height: 1.6;
+        font-weight: 500;
     }
 
     div.stDownloadButton > button {
@@ -111,7 +119,16 @@ with st.sidebar:
     st.title("⚙️ 설정 및 업로드")
     st.info("💡 로고만 올리거나, 로고와 포스터를 함께 올려서 변환할 수 있습니다.")
     st.markdown("---")
-    st.markdown('<p class="upload-text">📤 이미지를 업로드하세요 (최대 2개)</p>', unsafe_allow_html=True)
+    
+    # [수정] 요청하신 문구와 줄 바꿈 적용
+    st.markdown('<p class="upload-text">📤 이미지를 업로드하세요</p>', unsafe_allow_html=True)
+    st.markdown('''
+        <p class="upload-subtext">
+        로고 이미지 (PNG) 1개 파일<br>
+        또는 로고 (PNG) + 포스터 (JPG) 2개 파일
+        </p>
+        ''', unsafe_allow_html=True)
+    
     uploaded_files = st.file_uploader("", type=['jpg', 'jpeg', 'png'], accept_multiple_files=True, label_visibility="collapsed")
     st.markdown("---")
     st.write("v1.3 - 콘텐츠제작팀")
@@ -181,4 +198,3 @@ if uploaded_files:
     )
 else:
     st.warning("왼쪽 사이드바에서 이미지를 업로드해 주세요.")
-    
