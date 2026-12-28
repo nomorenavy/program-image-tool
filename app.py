@@ -16,7 +16,7 @@ st.set_page_config(
 
 # --- 7가지 규격 설정 ---
 SPECS = {
-    "1_프로그램이미지": {"size": (1920, 1080), "format": "JPG", "margin": 1.0, "source": "logo"},
+    "1_프로그램이미지": {"size": (1920, 1080), "format": "JPG", "margin": 0.8, "source": "logo"},
     "2_포스터이미지": {"size": (1164, 1674), "format": "JPG", "margin": 1.0, "source": "poster"},
     "3_커버이미지(SMR)": {"size": (1500, 2240), "format": "JPG", "margin": 1.05, "source": "poster"},
     "4_배너이미지": {"size": (1248, 300), "format": "JPG", "margin": 0.7, "source": "logo"},
@@ -29,11 +29,9 @@ SPECS = {
 def remove_solid_background_fast(img: Image.Image, tolerance: int = 35) -> Image.Image:
     """NumPy 벡터 연산으로 네 모서리 평균 색상과 유사한 단색 배경을 고속 제거"""
     arr = np.array(img.convert("RGBA"), dtype=np.int16)
-    # 네 모서리 픽셀의 평균 RGB 계산
     corners = np.array([arr[0, 0, :3], arr[0, -1, :3], arr[-1, 0, :3], arr[-1, -1, :3]])
     bg_rgb = corners.mean(axis=0)
 
-    # 배경색과의 차이가 tolerance 이내인 픽셀 마스크 생성
     diff = np.abs(arr[:, :, :3] - bg_rgb)
     mask = (diff[:, :, 0] <= tolerance) & (diff[:, :, 1] <= tolerance) & (diff[:, :, 2] <= tolerance)
     arr[mask, 3] = 0
@@ -237,7 +235,6 @@ with st.sidebar:
 st.title("💫 CGW 프로그램 이미지 자동 생성기")
 
 if uploaded_files:
-    # 캐싱을 위해 (파일타입, 바이트) 튜플로 변환
     file_payloads = tuple((f.type, f.getvalue()) for f in uploaded_files)
 
     with st.spinner("7종 이미지를 생성하는 중..."):
