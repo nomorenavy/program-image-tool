@@ -27,14 +27,15 @@ SPECS = {
 
 
 def remove_solid_background_fast(img: Image.Image, tolerance: int = 35) -> Image.Image:
-    """NumPy 벡터 연산으로 네 모서리 평균 색상과 유사한 단색 배경을 고속 제거"""
+    """NumPy 벡터 연산으로 네 모서리 평균 색상과 유사한 단색 배경을 완전 제거 (RGBA 모두 0 처리)"""
     arr = np.array(img.convert("RGBA"), dtype=np.int16)
     corners = np.array([arr[0, 0, :3], arr[0, -1, :3], arr[-1, 0, :3], arr[-1, -1, :3]])
     bg_rgb = corners.mean(axis=0)
 
     diff = np.abs(arr[:, :, :3] - bg_rgb)
     mask = (diff[:, :, 0] <= tolerance) & (diff[:, :, 1] <= tolerance) & (diff[:, :, 2] <= tolerance)
-    arr[mask, 3] = 0
+    # R, G, B, A 채널을 모두 0으로 비워야 getbbox()가 투명 여백을 정확히 잘라냄
+    arr[mask] = 0
 
     return Image.fromarray(arr.astype(np.uint8), mode="RGBA")
 
@@ -229,7 +230,7 @@ with st.sidebar:
     )
 
     st.markdown("---")
-    st.write("v1.8 - 콘텐츠제작팀")
+    st.write("v1.9 - 콘텐츠제작팀")
 
 # --- 메인 화면 ---
 st.title("💫 CGW 프로그램 이미지 자동 생성기")
